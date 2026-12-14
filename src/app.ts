@@ -182,12 +182,8 @@ async function displayMap(id: number, point: Point, match: Match) {
       if (current !== id) return;
       layers = prepare(data);
       cache.delete('map');
-      // A first visit is not yet controlled. Save artwork only after it was requested.
-      if (
-        import.meta.env.PROD &&
-        'serviceWorker' in navigator &&
-        !navigator.serviceWorker.controller
-      ) {
+      // The first request can start before the worker takes control.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         void navigator.serviceWorker.ready
           .then((reg) => reg.active?.postMessage('save-map'))
           .catch(() => {});
@@ -262,5 +258,7 @@ document.querySelector<HTMLElement>('#reload')!.hidden = true;
 ui.action.hidden = false;
 void start();
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () =>
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {}),
+  );
 }
