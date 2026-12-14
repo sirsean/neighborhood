@@ -1,0 +1,22 @@
+{
+  "neighborhoods": {
+    "source": "https://chicagomap.zolk.com/sources/neighborhoods/source.kml",
+    "sha256": "048b9063b2fd8f898da602eefdb7c2e13b5dd5be4e688d148d1f3ea8222df998"
+  },
+  "igwz-8jzy": {
+    "source": "https://data.cityofchicago.org/resource/igwz-8jzy.geojson",
+    "sha256": "3468ac30bd813fa17d755b12a911a43c44f251465604bbe8e1ca1b1b540dca66"
+  },
+  "ejsh-fztr": {
+    "source": "https://data.cityofchicago.org/resource/ejsh-fztr.geojson?%24limit=60000&%24order=%3Aid&%24select=the_geom",
+    "sha256": "153b90617b5604eb30bf06cf10d5123ee7324bd6fee0e4fe7a479bee8e61c110"
+  },
+  "knfe-65pw": {
+    "source": "https://data.cityofchicago.org/resource/knfe-65pw.geojson?%24limit=60000&%24order=%3Aid&%24select=the_geom",
+    "sha256": "509f423a72665f407c793d05cc8339fde4d262c2118e2b6e1d554dd2414a31d2"
+  },
+  "pr57-gg9e": {
+    "source": "https://data.cityofchicago.org/resource/pr57-gg9e.geojson?%24limit=60000&%24order=%3Aid&%24select=the_geom%2Cclass%2Cstreet_nam",
+    "sha256": "24f95eddd61e2cc5892788ca609ae54f4a5ae4dcaa3f58a40bfbaa28ccf2716c"
+  }
+}

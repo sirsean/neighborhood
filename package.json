@@ -1,0 +1,29 @@
+{
+  "name": "what-neighborhood",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "deploy": "npm test && npm run build && wrangler deploy",
+    "preview": "vite preview --host 127.0.0.1 --strictPort"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "point-in-polygon-hao": "^1.2.4"
+  }
+}
