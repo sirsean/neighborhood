@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>What Neighborhood? Chicago skyline and location radar</title>
+  <circle cx="64" cy="64" r="60.5" fill="#09091c" stroke="#4cfbe9" stroke-width="6"/>
+  <g fill="#4cfbe9">
+    <path d="M61 4h6v18h-6zM4 59h15v5H4zm105 0h15v5h-15z"/>
+    <path d="M15 95V78h6v-8h8v4h3V60h2V46h3V35h10v11h3v14h2v17h3v-9h6V58h10v19h2v-7h4v-5h6v16h2l5-36h8l5 37h2v-9h8v22z"/>
+    <path d="M39 36V23m6 13V23m46 23V33m6 13V33" stroke="#4cfbe9" stroke-width="2.5"/>
+  </g>
+  <g stroke="#ff4ba5" stroke-width="4">
+    <circle cx="64" cy="95" r="16" fill="#09091c"/>
+    <path d="M64 72v13m0 20v13M41 95h13m20 0h13"/>
+  </g>
+  <circle cx="64" cy="95" r="6.5" fill="#ff4ba5" stroke="white" stroke-width="1.5"/>
+</svg>
