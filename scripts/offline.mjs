@@ -3,7 +3,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const files = [
   '/',
-  '/icon.svg',
+  '/skyline.svg',
+  '/skyline-32.png',
+  '/skyline-180.png',
   '/font-license.txt',
   ...readdirSync('dist/assets').map((name) => '/assets/' + name),
 ];

@@ -83,16 +83,9 @@ footer {
   color: #c6c7e3;
   font-size: 0.7rem;
 }
-header b {
-  font:
-    700 1.4rem Chakra,
-    sans-serif;
-  color: var(--ice);
-  letter-spacing: -0.04em;
-}
-header i {
-  color: var(--pink);
-  font-style: normal;
+header img {
+  width: clamp(46px, 6.5svh, 60px);
+  height: auto;
 }
 footer button {
   font-size: inherit;
