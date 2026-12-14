@@ -1,6 +1,6 @@
 # What Neighborhood?
 
-[neighborhood.sirsean.me](https://neighborhood.sirsean.me) identifies Chicago neighborhoods using the browser's location API. A TypeScript client checks the point against local polygons. The name appears before optional map detail loads. Coordinates stay in memory on the device. The app sends no location query, requests no location-specific tiles and uses no analytics.
+[What Neighborhood?](https://whatneighborhood.com/) identifies Chicago neighborhoods using the browser's location API. A TypeScript client checks the point against local polygons. The name appears before optional map detail loads. Coordinates stay in memory on the device. The app sends no location query, requests no location-specific tiles and uses no analytics.
 
 ## Development
 
@@ -35,6 +35,10 @@ To update the snapshots, review data/sources.json, update xml/chicago.kml if app
 
 ## Release
 
-Run `npm run deploy` with Wrangler authenticated to the Cloudflare account managing sirsean.me. This builds the app and deploys Workers Static Assets under the single custom domain in wrangler.jsonc. No AWS resources or original site DNS records are used by this deployment. The original S3 and Lambda source is preserved at [47a2e40](https://github.com/sirsean/neighborhood/tree/47a2e4042744d40fbee4b79997ca5b3ae2f36904).
+Run `npm run deploy` with Wrangler authenticated to the Cloudflare account managing both zones. The same Worker serves [whatneighborhood.com](https://whatneighborhood.com/) and [neighborhood.sirsean.me](https://neighborhood.sirsean.me/). Each origin has its own location permission and offline cache.
+
+Keep the proxied apex DNS record and HTTP-to-HTTPS redirect for whatneighborhood.com. Its HTTPS Worker route serves the new app before traffic reaches the old origin. The sirsean.me subdomain is a Worker custom domain. Both bindings are in `wrangler.jsonc`.
+
+While the original AWS site remains available, removing just the whatneighborhood.com Worker route restores origin traffic for that hostname. Keep the subdomain binding in place. The original S3 and Lambda source is preserved at [47a2e40](https://github.com/sirsean/neighborhood/tree/47a2e4042744d40fbee4b79997ca5b3ae2f36904).
 
 Verify a first visit over HTTPS, deny and then grant location, retry in a weak-signal area, and check offline reload after the service worker finishes installing. Offline use needs a prior successful installation and available device location. An online refresh checks the server for the latest HTML. If the request fails, returns an error, or takes over three seconds, the app uses the last verified offline snapshot. Each new worker activates after caching its complete core, without waiting for other tabs to close. A one-time migration from the original cache-first worker reloads the focused app tab. Other tabs can refresh at their own pace. To roll back, redeploy a known-good commit and verify in a new browser session.
